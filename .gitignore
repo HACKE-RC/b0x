@@ -1,0 +1,14 @@
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+dist-worker/
+**/dist-worker/
+.wrangler/
+.dev.vars
+.env
+*.tsbuildinfo
+coverage/
+**/.vite/
+apps/admin/dist/
+apps/worker/worker-configuration.d.ts

@@ -1,0 +1,66 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "b0x",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-06-09",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "../admin/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/health", "/share/*"]
+  },
+  "containers": [
+    {
+      "class_name": "Sandbox",
+      "image": "./Dockerfile",
+      "instance_type": "lite",
+      "max_instances": 10
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "Sandbox", "class_name": "Sandbox" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Sandbox"] }
+  ],
+  "d1_databases": [
+    {
+      "binding": "B0X_DB",
+      "database_name": "b0x",
+      "database_id": "63b2d694-7367-479d-8442-a01e0026416f",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "B0X_ARTIFACTS", "bucket_name": "b0x-artifacts" },
+    { "binding": "BACKUP_BUCKET", "bucket_name": "b0x-artifacts" }
+  ],
+  "queues": {
+    "producers": [
+      { "binding": "B0X_JOBS", "queue": "b0x-jobs" }
+    ],
+    "consumers": [
+      { "queue": "b0x-jobs", "max_batch_size": 1, "max_batch_timeout": 5 }
+    ]
+  },
+  "workflows": [
+    { "name": "b0x-job-workflow", "binding": "B0X_WORKFLOW", "class_name": "B0xWorkflow" }
+  ],
+  "browser": {
+    "binding": "BROWSER"
+  },
+  "vars": {
+    "B0X_DEV_MODE": "false",
+    "DEFAULT_SANDBOX_SLEEP_AFTER": "10m",
+    "CHECKPOINT_TTL_SECONDS": "604800",
+    "MAX_ACTIVE_SANDBOXES": "25",
+    "MAX_COMMAND_TIMEOUT_MS": "600000",
+    "MAX_ARTIFACT_BYTES": "52428800",
+    "EVENT_RETENTION_DAYS": "30",
+    "BLOCK_PRIVATE_BROWSER_URLS": "true"
+  }
+}

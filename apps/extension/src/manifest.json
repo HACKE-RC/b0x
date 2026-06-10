@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "b0x",
+  "version": "0.1.0",
+  "description": "Send pages, selections, screenshots, and commands to a b0x Cloudflare sandbox backend.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "b0x",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>b0x</h1>
+        <button id="health">Check</button>
+      </header>
+
+      <label>API URL <input id="url" placeholder="https://b0x.example"></label>
+      <label>API key <input id="key" type="password" placeholder="b0x_..."></label>
+      <button id="save">Save</button>
+
+      <section>
+        <h2>Current Tab</h2>
+        <button id="inspect">Inspect with Browser Rendering</button>
+        <button id="selection">Save Selection Artifact</button>
+      </section>
+
+      <section>
+        <h2>Sandbox Command</h2>
+        <input id="sandbox" placeholder="sbx_...">
+        <input id="command" value="python3 --version">
+        <button id="exec">Run</button>
+      </section>
+
+      <pre id="output"></pre>
+    </main>
+    <script src="popup.js" type="module"></script>
+  </body>
+</html>

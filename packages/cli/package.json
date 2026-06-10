@@ -1,0 +1,27 @@
+{
+  "name": "b0x",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "b0x": "dist/index.js"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node -e \"require('fs').chmodSync('dist/index.js', 0o755)\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@b0x/sdk": "file:../sdk",
+    "@b0x/shared": "file:../shared",
+    "commander": "^14.0.2",
+    "ws": "^8.20.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/ws": "^8.18.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

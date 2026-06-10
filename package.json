@@ -1,0 +1,25 @@
+{
+  "name": "b0x-workspace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "npm@11.6.4",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @b0x/shared && npm run build -w @b0x/sdk && npm run build -w b0x && npm run build -w @b0x/mcp && npm run build -w @b0x/admin && npm run build -w @b0x/extension && npm run build -w @b0x/worker",
+    "typecheck": "npm run build -w @b0x/shared && npm run typecheck -w @b0x/sdk && npm run build -w @b0x/sdk && npm run typecheck -w b0x && npm run typecheck -w @b0x/mcp && npm run typecheck -w @b0x/admin && npm run typecheck -w @b0x/extension && npm run typecheck -w @b0x/worker",
+    "test": "npm run test -w @b0x/shared && npm run test -w @b0x/sdk && npm run test -w b0x && npm run test -w @b0x/mcp && npm run test -w @b0x/admin && npm run test -w @b0x/extension && npm run test -w @b0x/worker",
+    "deploy": "npm run build && npm run deploy -w @b0x/worker",
+    "dry-run": "npm run build && npm run dry-run -w @b0x/worker"
+  },
+  "devDependencies": {
+    "node-addon-api": "^8.5.0",
+    "node-gyp": "^12.1.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.8",
+    "wrangler": "4.99.0"
+  }
+}
